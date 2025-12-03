@@ -1,0 +1,4 @@
+# Gramática simples que reconhece apenas a string vazia
+# Útil para testar caso extremo
+
+<S> ::= ε

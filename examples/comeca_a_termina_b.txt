@@ -1,0 +1,7 @@
+# Gramática mais complexa com múltiplas alternativas
+# Reconhece strings sobre {a,b} que começam com 'a' e terminam com 'b'
+# Exemplo: ab, aab, abb, aaab, aabb, abbb, etc.
+
+<S> ::= a<A>
+<A> ::= a<A> | b<B>
+<B> ::= a<A> | b<B> | ε

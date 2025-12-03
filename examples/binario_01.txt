@@ -1,0 +1,5 @@
+# Gramática que reconhece strings binárias terminadas em '01'
+# Exemplo: 01, 001, 101, 0001, 1001, 10101, etc.
+
+<S> ::= 0<S> | 1<S> | 0<A>
+<A> ::= 1

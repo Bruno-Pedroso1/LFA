@@ -1,0 +1,5 @@
+# Gramática que reconhece strings com número par de 'a's
+# Exemplo: ε, aa, aaaa, aaaaaa, etc.
+
+<S> ::= a<A> | ε
+<A> ::= a<S>

@@ -1,0 +1,6 @@
+# Gramática que reconhece identificadores simples
+# Começa com letra minúscula, seguida de letras ou dígitos
+# Exemplo: a, ab, a1, abc123, etc.
+
+<S> ::= a<A> | b<A> | c<A> | d<A> | e<A> | f<A> | g<A> | h<A> | i<A> | j<A> | k<A> | l<A> | m<A> | n<A> | o<A> | p<A> | q<A> | r<A> | s<A> | t<A> | u<A> | v<A> | w<A> | x<A> | y<A> | z<A>
+<A> ::= a<A> | b<A> | c<A> | d<A> | e<A> | 0<A> | 1<A> | 2<A> | 3<A> | 4<A> | 5<A> | 6<A> | 7<A> | 8<A> | 9<A> | ε
