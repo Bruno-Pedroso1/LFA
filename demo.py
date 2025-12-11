@@ -1,32 +1,20 @@
 #!/usr/bin/env python3
 """
-Script de demonstração do conversor de Gramática BNF para AFD Mínimo.
-
-Este script executa vários exemplos de conversão e gera os arquivos de saída.
+demonstraç~oes do conversor bnf → afd mínimo, precisamos checar de novo, acho que tem algum problema com o epsilon
 """
 
 import os
 import sys
 import subprocess
 
-# Diretório base do projeto
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 OUTPUT_DIR = os.path.join(BASE_DIR, "output")
 EXAMPLES_DIR = os.path.join(BASE_DIR, "examples")
 
-# Garantir que o diretório de saída existe
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
 def run_example(name, input_file, test_strings=None):
-    """
-    Executa um exemplo de conversão.
-    
-    Args:
-        name: Nome do exemplo
-        input_file: Arquivo de entrada com a gramática
-        test_strings: Lista de strings para simular (opcional)
-    """
     print("=" * 80)
     print(f"EXEMPLO: {name}")
     print("=" * 80)
@@ -35,7 +23,6 @@ def run_example(name, input_file, test_strings=None):
     output_dot = os.path.join(OUTPUT_DIR, f"{name}.dot")
     output_table = os.path.join(OUTPUT_DIR, f"{name}_table.csv")
     
-    # Executar conversão com verbose
     cmd = [
         sys.executable,
         "main.py",
@@ -54,7 +41,6 @@ def run_example(name, input_file, test_strings=None):
         print(f"ERRO ao executar exemplo {name}")
         return
     
-    # Testar strings se fornecidas
     if test_strings:
         print("\n" + "-" * 80)
         print("TESTES DE SIMULAÇÃO")
@@ -72,7 +58,6 @@ def run_example(name, input_file, test_strings=None):
             print(f"\nTestando string: '{test_string}'")
             subprocess.run(cmd_sim, capture_output=False)
     
-    # Tentar gerar PNG se Graphviz estiver disponível
     try:
         output_png = os.path.join(OUTPUT_DIR, f"{name}.png")
         subprocess.run(
@@ -89,7 +74,6 @@ def run_example(name, input_file, test_strings=None):
 
 
 def main():
-    """Executa todas as demonstrações."""
     print("\n")
     print("*" * 80)
     print("DEMONSTRAÇÕES DO CONVERSOR BNF → AFD MÍNIMO")

@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
 """
-Conversor de Gramática Regular BNF para AFD Mínimo.
-
-Este programa converte uma gramática regular em formato BNF para um
-autômato finito determinístico (AFD) mínimo equivalente.
-
-Uso:
-    python main.py --input entrada.txt --output afd_minimo.csv --format csv
-    python main.py -i entrada.txt -o afd.dot -f dot
-    python main.py -i entrada.txt -o afd.csv --simulate "aeiou"
+CONVERSOR BNF → AFD MÍNIMO
 """
 
 import argparse
@@ -16,7 +8,6 @@ import sys
 import os
 from typing import Optional
 
-# Adicionar o diretório raiz ao path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from src.parser_bnf import parse_bnf_file, validate_regular_grammar, print_grammar
@@ -28,7 +19,6 @@ from src.export import export_to_csv, export_to_dot, export_transition_table, pr
 
 
 def main():
-    """Função principal do programa."""
     parser = argparse.ArgumentParser(
         description='Converte gramática regular BNF em AFD mínimo',
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -46,7 +36,6 @@ Formatos de saída:
         """
     )
     
-    # Argumentos obrigatórios
     parser.add_argument(
         '-i', '--input',
         required=True,
@@ -59,7 +48,6 @@ Formatos de saída:
         help='Arquivo de saída para o AFD mínimo'
     )
     
-    # Argumentos opcionais
     parser.add_argument(
         '-f', '--format',
         choices=['csv', 'dot', 'table'],
@@ -112,7 +100,6 @@ Formatos de saída:
     args = parser.parse_args()
     
     try:
-        # Passo 1: Ler e parsear gramática
         if args.verbose:
             print("=" * 70)
             print("PASSO 1: Leitura e parsing da gramática BNF")
@@ -124,7 +111,6 @@ Formatos de saída:
             print_grammar(grammar)
             print()
         
-        # Validar se é gramática regular
         is_valid, message = validate_regular_grammar(grammar)
         if not is_valid:
             print(f"ERRO: {message}", file=sys.stderr)
@@ -133,7 +119,6 @@ Formatos de saída:
         if args.verbose:
             print(f"✓ {message}\n")
         
-        # Passo 2: Construir AFN
         if args.verbose:
             print("=" * 70)
             print("PASSO 2: Construção do AFN a partir da gramática")
@@ -145,7 +130,6 @@ Formatos de saída:
             print_nfa(nfa)
             print()
         
-        # Passo 3: Determinização (AFN → AFD)
         if args.verbose:
             print("=" * 70)
             print("PASSO 3: Determinização (AFN → AFD)")
@@ -157,7 +141,6 @@ Formatos de saída:
             print_dfa(dfa)
             print()
         
-        # Passo 4: Remover estados inúteis (opcional)
         if not args.no_cleanup:
             if args.verbose:
                 print("=" * 70)
@@ -171,7 +154,6 @@ Formatos de saída:
                 print_cleanup_info(dfa_before_cleanup, dfa)
                 print()
         
-        # Passo 5: Minimização (opcional)
         if not args.no_minimize:
             if args.verbose:
                 print("=" * 70)
@@ -185,11 +167,9 @@ Formatos de saída:
                 print_minimization_info(dfa_before_min, dfa)
                 print()
         
-        # Passo 6: Remover estados inúteis novamente (após minimização)
         if not args.no_cleanup:
             dfa = remove_useless_states(dfa)
         
-        # Passo 7: Renomear estados (opcional)
         if not args.keep_names:
             if args.verbose:
                 print("=" * 70)
@@ -202,13 +182,11 @@ Formatos de saída:
                 print("Estados renomeados com sucesso!")
                 print()
         
-        # Passo 8: Exportar resultado
         if args.verbose:
             print("=" * 70)
             print("PASSO 7: Exportação do AFD mínimo")
             print("=" * 70)
         
-        # Exportar no formato principal
         if args.format == 'csv':
             export_to_csv(dfa, args.output)
         elif args.format == 'dot':
@@ -220,7 +198,6 @@ Formatos de saída:
             print_export_info(args.output, args.format.upper())
             print()
         
-        # Exportações adicionais
         if args.table:
             export_transition_table(dfa, args.table)
             if args.verbose:
@@ -233,7 +210,6 @@ Formatos de saída:
                 print_export_info(args.dot, "DOT")
                 print()
         
-        # Passo 9: Simulação (opcional)
         if args.simulate:
             if args.verbose:
                 print("=" * 70)
@@ -249,7 +225,6 @@ Formatos de saída:
             print(f"Resultado: {'ACEITA ✓' if accepted else 'REJEITA ✗'}")
             print()
         
-        # Resumo final
         if not args.verbose:
             print(f"✓ Conversão concluída com sucesso!")
             print(f"  AFD mínimo exportado para: {args.output}")

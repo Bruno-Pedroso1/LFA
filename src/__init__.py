@@ -1,13 +1,5 @@
 """
-Conversor de Gramática Regular BNF para AFD Mínimo.
-
-Este pacote contém módulos para:
-    - Parsear gramáticas em formato BNF
-    - Construir AFN a partir de gramáticas regulares
-    - Determinizar AFN em AFD
-    - Minimizar AFD
-    - Remover estados inúteis
-    - Exportar autômatos em CSV e DOT
+CONVERTE BNF PARA AFD MÍNIMO
 """
 
 __version__ = "1.0.0"
