@@ -1,0 +1,12 @@
+digraph "AFD Mínimo" {
+    rankdir=LR;
+    node [shape=circle];
+
+    __start__ [shape=none, label=""];
+    __start__ -> "S0";
+
+    "S1" [shape=doublecircle];
+
+    "S0" -> "S1" [label="a, e, i, o, u"];
+    "S1" -> "S1" [label="a, e, i, o, u"];
+}

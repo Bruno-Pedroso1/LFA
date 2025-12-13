@@ -38,11 +38,6 @@ htmlcov/
 # OS
 .DS_Store
 Thumbs.db
-
-# Output files (geralmente queremos versionar exemplos, mas não saídas)
-output/*.csv
-output/*.dot
-output/*.png
 !output/.gitkeep
 
 # Logs

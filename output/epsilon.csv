@@ -1,0 +1,13 @@
+STATES
+S0
+
+ALPHABET
+
+INITIAL
+S0
+
+FINAL
+S0
+
+TRANSITIONS
+Source,Symbol,Target
